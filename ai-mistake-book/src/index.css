@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-surface-canvas text-ink antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .app-enter {
+    opacity: 1;
+  }
+
+  .app-page-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 0%, rgba(255, 214, 232, 0.45) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 45% at 90% 8%, rgba(212, 238, 255, 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 243, 196, 0.35) 0%, transparent 55%),
+      linear-gradient(180deg, #fefefe 0%, #fafafa 100%);
+  }
+
+  .app-card {
+    @apply rounded-[20px] bg-white/85 shadow-card ring-1 ring-white/90 backdrop-blur-md;
+  }
+
+  .app-stat-tile {
+    @apply rounded-[18px] p-4 text-left shadow-soft ring-1 ring-white/80 backdrop-blur-sm transition-colors duration-300;
+  }
+
+  .app-section-tag {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold tracking-wide;
+  }
+
+  .app-btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-[18px] bg-white/90 px-5 py-3 text-sm font-bold text-ink-secondary shadow-soft ring-1 ring-white/90 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-macaron-peach focus-visible:ring-offset-2;
+  }
+
+  .app-info-panel {
+    @apply rounded-[18px] px-4 py-3.5 ring-1 ring-white/80 backdrop-blur-sm;
+  }
+
+  .app-empty-state {
+    @apply app-card p-8 text-center;
+  }
+
+  .card-cute {
+    @apply app-card transition-all duration-300 ease-fluid;
+  }
+
+  .card-shell {
+    @apply rounded-[20px] bg-white/50 p-[3px] shadow-soft ring-1 ring-white/80 backdrop-blur-sm;
+  }
+
+  .card-shell-inner {
+    @apply rounded-[calc(20px-3px)] bg-white/90 shadow-inset ring-1 ring-white/80 backdrop-blur-md;
+  }
+
+  .section-label {
+    @apply app-section-tag bg-macaron-peach/70 text-macaron-deep-peach;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[18px] bg-gradient-to-r from-primary-400 to-primary-500 px-5 py-3 text-sm font-extrabold text-white shadow-primary-glow transition-all duration-300 ease-fluid hover:from-primary-500 hover:to-primary-600 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[18px] bg-white/95 px-5 py-3 text-sm font-bold text-ink shadow-soft ring-1 ring-ink/10 backdrop-blur-md transition-all duration-300 ease-fluid hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-macaron-sky focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[18px] px-4 py-2 text-sm font-semibold text-ink-secondary transition-all duration-300 ease-fluid hover:bg-white/70 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-macaron-peach focus-visible:ring-offset-2;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold tracking-wide;
+  }
+
+  .stat-tile {
+    @apply app-stat-tile text-center;
+  }
+
+  .stat-value {
+    @apply text-2xl font-extrabold tabular-nums tracking-tight text-ink;
+  }
+
+  .stat-label {
+    @apply mt-1 text-xs font-bold text-ink-secondary;
+  }
+
+  .nav-pill {
+    @apply fixed bottom-0 left-0 right-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pointer-events-none;
+  }
+
+  .nav-pill-inner {
+    @apply mx-auto flex max-w-lg justify-around rounded-full bg-white/90 px-2 py-2 shadow-float ring-1 ring-white/80 backdrop-blur-xl pointer-events-auto;
+  }
+
+  .nav-link {
+    @apply flex flex-col items-center gap-0.5 rounded-full px-4 py-2 text-[11px] font-semibold transition-all duration-300 ease-fluid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-macaron-peach;
+  }
+
+  .nav-link-active {
+    @apply shadow-soft;
+  }
+
+  .nav-link-active-home {
+    @apply bg-macaron-pink text-macaron-deep-pink shadow-macaron-pink;
+  }
+
+  .nav-link-active-upload {
+    @apply bg-macaron-sky text-macaron-deep-sky shadow-macaron-sky;
+  }
+
+  .nav-link-active-push {
+    @apply bg-macaron-lemon text-[#B8962E] shadow-macaron-lemon;
+  }
+
+  .nav-link-active-profile {
+    @apply bg-macaron-lavender text-macaron-deep-lavender shadow-macaron-lavender;
+  }
+
+  .nav-link-inactive {
+    @apply text-ink-muted hover:text-ink-secondary hover:bg-white/60;
+  }
+
+  .input-field {
+    @apply w-full rounded-[18px] bg-white/90 px-4 py-3 text-sm font-semibold text-ink ring-1 ring-white/80 backdrop-blur-sm transition-all duration-200 ease-fluid placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-macaron-peach/80 focus:ring-offset-1;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-[100] flex items-end justify-center bg-black/30 p-0 backdrop-blur-sm sm:items-center sm:p-4;
+  }
+
+  .modal-panel {
+    @apply app-card relative w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-t-[20px] p-5 sm:rounded-[20px];
+  }
+
+  .option-tile {
+    @apply w-full rounded-[18px] px-4 py-3 text-left text-sm font-semibold ring-1 transition-all duration-300 ease-fluid;
+  }
+
+  .option-tile-active {
+    @apply bg-macaron-sky/60 text-macaron-deep-sky ring-macaron-sky shadow-soft;
+  }
+
+  .option-tile-idle {
+    @apply bg-white/70 text-ink-secondary ring-white/80 hover:bg-macaron-peach/30 hover:ring-macaron-peach/50;
+  }
+
+  .alert-banner {
+    @apply app-info-panel text-xs font-semibold leading-relaxed;
+  }
+
+  .alert-banner-warn {
+    @apply bg-macaron-lemon/55 text-ink-secondary;
+  }
+
+  .alert-banner-info {
+    @apply bg-macaron-pink/50 text-ink-secondary;
+  }
+
+  .alert-banner-success {
+    @apply bg-macaron-mint/55 text-macaron-deep-mint;
+  }
+
+  .home-page-bg {
+    @apply app-page-bg;
+  }
+
+  .home-card {
+    @apply app-card;
+  }
+
+  .home-stat-tile {
+    @apply app-stat-tile;
+  }
+
+  .home-section-tag {
+    @apply app-section-tag;
+  }
+
+  .home-btn-cute {
+    @apply app-btn-soft;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+.katex-display-wrapper .katex-display {
+  margin: 0.5em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

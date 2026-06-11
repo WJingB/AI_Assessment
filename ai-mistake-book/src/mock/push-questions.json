@@ -1,0 +1,58 @@
+[
+  {
+    "id": "push-boundary-1",
+    "type": "boundary",
+    "title": "已知 f(x) 在 x=2 处可导且 f'(2)=0，判断极值",
+    "subject": "数学",
+    "difficulty": 0.55,
+    "kg_node_id": "math-calculus-extreme",
+    "kg_node_name": "导数与极值",
+    "error_cause_tags": ["概念模糊"]
+  },
+  {
+    "id": "push-variant-1",
+    "type": "variant_trap",
+    "title": "陷阱：求极值时未检验二阶导数符号",
+    "subject": "数学",
+    "difficulty": 0.6,
+    "kg_node_id": "math-calculus-extreme",
+    "kg_node_name": "导数与极值",
+    "error_cause_tags": ["运算失误"]
+  },
+  {
+    "id": "push-probe-1",
+    "type": "probe",
+    "title": "快速判断：0.5 × 0.4 心算结果",
+    "subject": "数学",
+    "difficulty": 0.3,
+    "kg_node_id": "math-basic-arithmetic",
+    "kg_node_name": "基础运算",
+    "error_cause_tags": ["运算失误"],
+    "options": ["0.2", "0.02", "2.0", "0.002"],
+    "correctOption": 0
+  },
+  {
+    "id": "push-probe-2",
+    "type": "probe",
+    "title": "概念：平行向量方向一定相同吗？",
+    "subject": "数学",
+    "difficulty": 0.35,
+    "kg_node_id": "math-vector-angle",
+    "kg_node_name": "空间向量",
+    "error_cause_tags": ["概念模糊"],
+    "options": ["一定相同", "可能相反", "无关", "无法判断"],
+    "correctOption": 1
+  },
+  {
+    "id": "push-probe-3",
+    "type": "probe",
+    "title": "逻辑：由 A→B、B→C 能否推出 A→C？",
+    "subject": "数学",
+    "difficulty": 0.4,
+    "kg_node_id": "math-geometry-proof",
+    "kg_node_name": "几何证明",
+    "error_cause_tags": ["逻辑断层"],
+    "options": ["能", "不能", "看情况", "题目未说明"],
+    "correctOption": 0
+  }
+]

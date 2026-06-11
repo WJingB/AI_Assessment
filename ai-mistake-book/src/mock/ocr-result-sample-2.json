@@ -1,0 +1,19 @@
+{
+  "title": "空间向量 a=(1,2,0) 与 b=(0,1,1) 的夹角",
+  "subject": "数学",
+  "knowledgePoints": ["空间向量", "数量积"],
+  "kg_node_id": "math-vector-angle",
+  "kg_node_name": "空间向量",
+  "error_cause_tags": ["概念模糊"],
+  "coreHint": "利用 cosθ = (a·b)/(|a||b|)",
+  "solutionSteps": [
+    "计算 a·b = 1×0 + 2×1 + 0×1 = 2",
+    "计算 |a| = √(1+4) = √5，|b| = √(0+1+1) = √2",
+    "cosθ = 2/(√5·√2)，得夹角 θ"
+  ],
+  "blankSteps": [
+    { "prefix": "a·b = ", "answer": "2", "suffix": "", "isBlank": true },
+    { "prefix": "|a| = ", "answer": "√5", "suffix": "", "isBlank": true },
+    { "prefix": "cosθ = ", "answer": "2/(√10)", "suffix": "", "isBlank": true }
+  ]
+}

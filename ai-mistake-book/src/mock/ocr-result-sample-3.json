@@ -1,0 +1,19 @@
+{
+  "title": "证明：等腰三角形底角相等",
+  "subject": "数学",
+  "knowledgePoints": ["平面几何", "全等三角形"],
+  "kg_node_id": "math-geometry-proof",
+  "kg_node_name": "几何证明",
+  "error_cause_tags": ["逻辑断层"],
+  "coreHint": "作顶角平分线，构造两个全等三角形",
+  "solutionSteps": [
+    "设等腰△ABC，AB=AC，作顶角平分线 AD",
+    "在△ABD 与 △ACD 中，AB=AC，∠BAD=∠CAD，AD 公共",
+    "由 SAS 全等得 ∠B=∠C"
+  ],
+  "blankSteps": [
+    { "prefix": "辅助线：作", "answer": "顶角平分线 AD", "suffix": "", "isBlank": true },
+    { "prefix": "全等依据：", "answer": "SAS", "suffix": "", "isBlank": true },
+    { "prefix": "结论：底角", "answer": "相等", "suffix": "", "isBlank": true }
+  ]
+}

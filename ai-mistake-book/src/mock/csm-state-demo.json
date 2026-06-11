@@ -1,0 +1,13 @@
+{
+  "cold_start_status": "graduated",
+  "kgMasteries": [
+    { "kg_node_id": "math-calculus-extreme", "kg_node_name": "导数与极值", "mastery_level": 0.45 },
+    { "kg_node_id": "math-vector-angle", "kg_node_name": "空间向量", "mastery_level": 0.72 },
+    { "kg_node_id": "math-geometry-proof", "kg_node_name": "几何证明", "mastery_level": 0.55 }
+  ],
+  "todayEntryCount": 2,
+  "todayPracticeCount": 1,
+  "weekEntryCount": 8,
+  "conqueredNodes": ["math-vector-angle"],
+  "pendingErrorCauses": ["运算失误", "逻辑断层"]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "求函数 f(x)=x³-3x 的极值点",
+  "subject": "数学",
+  "knowledgePoints": ["导数应用", "极值点"],
+  "kg_node_id": "math-calculus-extreme",
+  "kg_node_name": "导数与极值",
+  "error_cause_tags": ["运算失误"],
+  "coreHint": "先求导，再令 f'(x)=0 找临界点",
+  "solutionSteps": [
+    "对 f(x)=x³-3x 求导得 f'(x)=3x²-3",
+    "令 f'(x)=0，解得 x=±1",
+    "用二阶导数 f''(x)=6x 判断：x=-1 极大，x=1 极小"
+  ],
+  "blankSteps": [
+    { "prefix": "f'(x) = ", "answer": "3x²-3", "suffix": "", "isBlank": true },
+    { "prefix": "令 f'(x)=0，x = ", "answer": "±1", "suffix": "", "isBlank": true },
+    { "prefix": "x=1 处为", "answer": "极小值点", "suffix": "", "isBlank": true }
+  ]
+}

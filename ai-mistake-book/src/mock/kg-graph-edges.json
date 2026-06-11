@@ -1,0 +1,6 @@
+[
+  { "from": "math-calculus-extreme", "to": "math-vector-angle", "label": "后继" },
+  { "from": "math-calculus-extreme", "to": "math-geometry-proof", "label": "关联" },
+  { "from": "math-vector-angle", "to": "math-geometry-proof", "label": "同级" },
+  { "from": "math-basic-arithmetic", "to": "math-calculus-extreme", "label": "前置" }
+]
